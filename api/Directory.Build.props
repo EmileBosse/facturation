@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!-- Ou trouver Commun. D'abord le sous-module (facturation/Commun, a cote de api/) : c'est lui
+       que voient Railway, Docker et la CI, et c'est une version figee. A defaut, le depot frere
+       5_Environnement/Commun, comme sur un poste ou le sous-module n'est pas initialise. -->
+  <PropertyGroup>
+    <CommunDir Condition="Exists('$(MSBuildThisFileDirectory)..\Commun\Commun.slnx')">$(MSBuildThisFileDirectory)..\Commun\</CommunDir>
+    <CommunDir Condition="'$(CommunDir)' == ''">$(MSBuildThisFileDirectory)..\..\Commun\</CommunDir>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,16 @@
+# Contexte = racine du depot. L'image de l'API n'a besoin que de api/ et de Commun/src (plus les
+# fichiers de construction de Commun) ; le front statique part sur Vercel.
+*
+!api/
+!Commun/src/
+!Commun/NuGet.config
+!Commun/Directory.Build.props
+!Commun/Directory.Packages.props
+!Commun/Commun.slnx
+
+api/tests
+api/.env
+**/bin
+**/obj
+**/.vs
+**/.env

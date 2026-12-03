@@ -1,0 +1,22 @@
+# API .NET
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+[Tt]est[Rr]esult*/
+*.binlog
+
+# Secrets locaux
+.env
+.env.*
+!.env.example
+
+# Outils
+.vercel/
+.idea/
+.vscode/*
+!.vscode/settings.json
+node_modules/
+Thumbs.db
+.DS_Store

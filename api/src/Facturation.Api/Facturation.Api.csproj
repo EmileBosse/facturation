@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <UserSecretsId>facturation-api</UserSecretsId>
+  </PropertyGroup>
+
+  <!-- Aucun paquet en propre : EF Core, Npgsql, Evolve et JwtBearer arrivent par Commun. -->
+  <ItemGroup>
+    <ProjectReference Include="$(CommunDir)src\Commun.Authentification\Commun.Authentification.csproj" />
+    <ProjectReference Include="$(CommunDir)src\Commun.Donnees\Commun.Donnees.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Facturation.UnitTests" />
+  </ItemGroup>
+
+</Project>
