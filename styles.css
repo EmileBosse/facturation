@@ -39,8 +39,75 @@ body {
   top: 0;
   z-index: 10;
 }
+.app-bar { flex-wrap: wrap; gap: 8px; }
 .brand { display: flex; align-items: center; gap: 8px; font-size: 18px; }
 .brand strong { font-weight: 800; }
+
+.barre-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
+
+/* ---------- Indicateur de synchronisation ---------- */
+.etat-synchro {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #334155;
+  background: transparent;
+  color: #cbd5e1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.etat-synchro .point { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+.etat-synchro.ok .point { background: #22c55e; }
+.etat-synchro.en-cours .point { background: #60a5fa; animation: pulsation 1s ease-in-out infinite; }
+.etat-synchro.attente .point { background: #f59e0b; }
+.etat-synchro.hors-ligne .point { background: #94a3b8; }
+.etat-synchro.conflit { border-color: #f87171; color: #fecaca; }
+.etat-synchro.conflit .point { background: #ef4444; }
+@keyframes pulsation { 50% { opacity: .3; } }
+
+/* ---------- Menu « Compte » ---------- */
+.compte { position: relative; }
+.menu-compte {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 230px;
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, .25);
+  padding: 6px;
+  z-index: 20;
+}
+.menu-identite {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px 10px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+.menu-identite span { color: var(--muted); word-break: break-all; }
+.menu-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-size: 14px;
+  padding: 9px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.menu-item:hover { background: var(--bg); }
+.menu-item.danger { color: #b91c1c; }
 
 /* ---------- Grille principale : formulaire | aperçu ---------- */
 .layout {
@@ -166,8 +233,136 @@ input:focus, textarea:focus {
 .btn.ghost { background: transparent; border-color: #334155; color: #fff; }
 .btn.ghost-dark { background: transparent; border-color: var(--line); color: var(--muted); }
 
+.btn.large { width: 100%; padding: 11px 14px; font-size: 15px; }
+.btn:disabled { opacity: .6; cursor: progress; }
+
 .actions { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
 .actions .btn { flex: 1 1 130px; }
+
+.panel .aide { font-size: 12px; color: var(--muted); margin: -4px 0 10px; }
+
+/* Refus du serveur (numéro déjà pris…) au-dessus du formulaire */
+.bandeau {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  white-space: pre-line;
+}
+
+/* ============================================================
+   « MES FACTURES »
+   ============================================================ */
+.liste-wrap { padding: 16px; max-width: 760px; margin: 0 auto; }
+.liste-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.panel .liste-entete h2 { margin: 0; border: none; padding: 0; }
+.liste-vide { color: var(--muted); font-size: 14px; text-align: center; padding: 24px 0; }
+.liste-factures { list-style: none; margin: 0; padding: 0; }
+.fiche {
+  display: grid;
+  grid-template-columns: 1fr 34px;
+  gap: 6px;
+  align-items: stretch;
+  margin-bottom: 6px;
+}
+.fiche-ouvrir {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  text-align: left;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+.fiche-ouvrir:hover { background: #f8fafc; }
+.fiche.courante .fiche-ouvrir { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.fiche-haut, .fiche-bas { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.fiche-numero { font-weight: 700; font-size: 14px; }
+.fiche-total { margin-left: auto; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+.fiche-client { color: #334155; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fiche-date { margin-left: auto; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.fiche .supprimer {
+  border: none;
+  background: #fee2e2;
+  color: #b91c1c;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.badge.attente { background: #fef3c7; color: #92400e; }
+.badge.conflit { background: #fee2e2; color: #b91c1c; }
+
+/* ============================================================
+   ÉCRANS DE CONNEXION ET DE MOT DE PASSE
+   ============================================================ */
+.ecran {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, .72);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  overflow-y: auto;
+}
+.carte {
+  width: 100%;
+  max-width: 380px;
+  margin: auto;
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 22px 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .3);
+}
+.carte h1 { font-size: 20px; margin: 0 0 14px; }
+.carte-marque { display: flex; align-items: center; gap: 10px; font-size: 22px; margin-bottom: 16px; }
+.carte-marque strong { font-weight: 800; }
+.carte-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; }
+.carte .note {
+  font-size: 13px;
+  color: #334155;
+  background: #eff6ff;
+  border-radius: 8px;
+  padding: 9px 11px;
+  margin: 0 0 14px;
+}
+.carte .erreur {
+  font-size: 13px;
+  color: #b91c1c;
+  background: #fef2f2;
+  border-radius: 8px;
+  padding: 9px 11px;
+  margin: 0 0 12px;
+}
+
+@media (max-width: 600px) {
+  .app-bar { padding: 8px 10px; }
+  .barre-actions .btn { padding: 7px 10px; font-size: 13px; }
+}
 
 /* ============================================================
    L'APERÇU DE LA FACTURE
@@ -282,6 +477,8 @@ input:focus, textarea:focus {
 @media print {
   html, body { background: #fff; }
   .app-bar,
+  .liste-wrap,
+  .ecran,
   .layout > .panel:not(.preview-wrap) { display: none !important; }
 
   .layout { display: block; padding: 0; gap: 0; }

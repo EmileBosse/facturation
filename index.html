@@ -28,10 +28,45 @@
       <img src="icon.svg" alt="" width="28" height="28" />
       <span>Facture<strong>+</strong></span>
     </div>
-    <button id="btn-reset" class="btn ghost" type="button">Nouvelle facture</button>
+
+    <!-- État de la synchronisation ; un clic relance la synchro -->
+    <button id="etat-synchro" class="etat-synchro" type="button" title="Synchroniser maintenant" hidden>
+      <span class="point" aria-hidden="true"></span>
+      <span id="etat-texte">Synchronisé</span>
+    </button>
+
+    <div class="barre-actions">
+      <button id="btn-liste" class="btn ghost" type="button">Mes factures</button>
+      <button id="btn-reset" class="btn ghost" type="button">Nouvelle facture</button>
+      <div class="compte">
+        <button id="btn-compte" class="btn ghost" type="button" aria-haspopup="true" aria-expanded="false">Compte</button>
+        <div id="menu-compte" class="menu-compte" hidden>
+          <div class="menu-identite">
+            <strong id="compte-nom"></strong>
+            <span id="compte-courriel"></span>
+          </div>
+          <button id="btn-mot-de-passe" class="menu-item" type="button">Changer le mot de passe</button>
+          <button id="btn-deconnexion" class="menu-item danger" type="button">Se déconnecter</button>
+        </div>
+      </div>
+    </div>
   </header>
 
-  <main class="layout">
+  <!-- =========================================================
+       LISTE : « Mes factures » de la compagnie
+       ========================================================= -->
+  <section id="vue-liste" class="liste-wrap" aria-label="Mes factures" hidden>
+    <div class="panel">
+      <div class="liste-entete">
+        <h2>Mes factures</h2>
+        <button id="btn-liste-nouvelle" class="btn primary" type="button">+ Nouvelle facture</button>
+      </div>
+      <p id="liste-vide" class="liste-vide" hidden>Aucune facture pour l’instant.</p>
+      <ul id="liste-factures" class="liste-factures"></ul>
+    </div>
+  </section>
+
+  <main id="vue-facture" class="layout">
 
     <!-- =========================================================
          COLONNE 1 : LE FORMULAIRE (saisie des données)
@@ -40,10 +75,14 @@
          ========================================================= -->
     <section class="panel" aria-label="Saisie">
 
-      <h2>Émetteur</h2>
+      <!-- Numéro refusé par le serveur, logo trop lourd… -->
+      <div id="bandeau-refus" class="bandeau" role="alert" hidden></div>
 
-      <!-- Import du logo : le fichier n'est jamais envoyé sur un serveur.
-           Il est lu localement et converti en texte (data URL). -->
+      <h2>Émetteur</h2>
+      <p class="aide">Partagé par toute la compagnie.</p>
+
+      <!-- Import du logo : lu localement et converti en texte (data URL),
+           puis enregistré avec le profil émetteur de la compagnie. -->
       <div class="logo-zone">
         <img id="logo-apercu" alt="" hidden />
         <div class="logo-boutons">
@@ -168,6 +207,51 @@
     </section>
   </main>
 
+  <!-- =========================================================
+       ÉCRANS PAR-DESSUS L'APP : connexion, changement de mot de passe
+       ========================================================= -->
+  <div id="ecran-connexion" class="ecran" hidden>
+    <form id="form-connexion" class="carte" novalidate>
+      <div class="carte-marque">
+        <img src="icon.svg" alt="" width="40" height="40" />
+        <span>Facture<strong>+</strong></span>
+      </div>
+      <h1>Connexion</h1>
+      <p id="connexion-note" class="note" hidden></p>
+      <label>Courriel
+        <input id="connexion-courriel" type="email" autocomplete="username" inputmode="email" required />
+      </label>
+      <label>Mot de passe
+        <input id="connexion-mdp" type="password" autocomplete="current-password" required />
+      </label>
+      <p id="connexion-erreur" class="erreur" role="alert" hidden></p>
+      <button id="connexion-bouton" class="btn primary large" type="submit">Se connecter</button>
+    </form>
+  </div>
+
+  <div id="ecran-mot-de-passe" class="ecran" hidden>
+    <form id="form-mot-de-passe" class="carte" novalidate>
+      <h1>Changer le mot de passe</h1>
+      <p id="mdp-note" class="note">Choisissez un nouveau mot de passe avant de continuer.</p>
+      <label>Mot de passe actuel
+        <input id="mdp-actuel" type="password" autocomplete="current-password" required />
+      </label>
+      <label>Nouveau mot de passe (10 caractères au moins)
+        <input id="mdp-nouveau" type="password" autocomplete="new-password" minlength="10" required />
+      </label>
+      <label>Confirmer le nouveau mot de passe
+        <input id="mdp-confirmation" type="password" autocomplete="new-password" minlength="10" required />
+      </label>
+      <p id="mdp-erreur" class="erreur" role="alert" hidden></p>
+      <div class="carte-actions">
+        <button id="mdp-annuler" class="btn" type="button">Annuler</button>
+        <button id="mdp-bouton" class="btn primary" type="submit">Enregistrer</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="session.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

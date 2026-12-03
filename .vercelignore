@@ -1,0 +1,7 @@
+# Le front est statique : l'API (.NET, Railway) et Commun n'ont rien à faire sur Vercel.
+# api/ serait en plus pris pour des fonctions serverless.
+api/
+Commun/
+railway.json
+.dockerignore
+CLAUDE.md
